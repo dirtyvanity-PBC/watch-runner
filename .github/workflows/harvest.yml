@@ -35,5 +35,4 @@ jobs:
         env:
           UPSTREAM_TOKEN: ${{ github.token }}
           DATA_TOKEN: ${{ steps.app.outputs.token }}
-          INPUT_REBUILD: ${{ inputs.rebuild }}
         run: bash ci/run.sh harvest
