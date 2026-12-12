@@ -33,5 +33,4 @@ jobs:
         env:
           UPSTREAM_TOKEN: ${{ github.token }}
           DATA_TOKEN: ${{ steps.app.outputs.token }}
-          INPUT_URLS: ${{ inputs.urls }}
         run: bash ci/run.sh issue-read
