@@ -36,4 +36,6 @@ jobs:
         env:
           UPSTREAM_TOKEN: ${{ github.token }}
           DATA_TOKEN: ${{ steps.app.outputs.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: bash ci/run.sh metrics
