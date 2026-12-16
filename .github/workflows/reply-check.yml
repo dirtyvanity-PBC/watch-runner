@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: reply-watch
+  group: reply-check
   cancel-in-progress: false
 jobs:
   run:

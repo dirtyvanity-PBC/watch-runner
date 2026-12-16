@@ -10,7 +10,7 @@ permissions:
   contents: read
   actions: write
 concurrency:
-  group: tick
+  group: scheduler
   cancel-in-progress: false
 jobs:
   run:

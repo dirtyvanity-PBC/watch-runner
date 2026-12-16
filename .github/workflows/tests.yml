@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: oss-tests-${{ github.run_id }}
+  group: tests-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   run:

@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: oss-inbox
+  group: request-intake
   cancel-in-progress: false
 jobs:
   run:

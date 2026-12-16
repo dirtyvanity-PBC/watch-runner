@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: maintainers
+  group: maintainer-requests
   cancel-in-progress: false
 jobs:
   run:
