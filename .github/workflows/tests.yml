@@ -1,25 +1,23 @@
 # Public runner, no code or data: the job checks out a private repo and runs there, and its output stays there.
 # Copied from a private repo; change it there.
-name: issue ranking
-run-name: issue ranking
+name: tests
+run-name: tests
 on:
-  workflow_run:
-    workflows: ["issue index"]
-    types: [completed]
-  schedule:
-    - cron: "41 */2 * * *"
   workflow_dispatch:
+    inputs:
+      ref:
+        required: false
+        type: string
 permissions:
   contents: read
-  actions: read
 concurrency:
-  group: shortlist
+  group: oss-tests-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   run:
     if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
       - uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
         id: app
@@ -27,13 +25,13 @@ jobs:
           app-id: "6078450"
           private-key: ${{ secrets.AGENTS_APP_PRIVATE_KEY }}
           owner: dirtyvanity-PBC
-          repositories: reply-watch
+          repositories: oss-contributions,reply-watch
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: dirtyvanity-PBC/reply-watch
+          repository: dirtyvanity-PBC/oss-contributions
           token: ${{ steps.app.outputs.token }}
       - name: Run
         env:
           UPSTREAM_TOKEN: ${{ github.token }}
           DATA_TOKEN: ${{ steps.app.outputs.token }}
-        run: bash ci/run.sh shortlist
+        run: bash ci/run.sh tests

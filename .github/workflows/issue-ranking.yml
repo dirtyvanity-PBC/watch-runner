@@ -1,23 +1,25 @@
 # Public runner, no code or data: the job checks out a private repo and runs there, and its output stays there.
 # Copied from a private repo; change it there.
-name: sync
-run-name: sync
+name: issue ranking
+run-name: issue ranking
 on:
+  workflow_run:
+    workflows: ["issue index"]
+    types: [completed]
+  schedule:
+    - cron: "41 */2 * * *"
   workflow_dispatch:
-    inputs:
-      ref:
-        required: false
-        type: string
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: oss-sync
+  group: shortlist
   cancel-in-progress: false
 jobs:
   run:
     if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 40
     steps:
       - uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
         id: app
@@ -25,13 +27,13 @@ jobs:
           app-id: "6078450"
           private-key: ${{ secrets.AGENTS_APP_PRIVATE_KEY }}
           owner: dirtyvanity-PBC
-          repositories: oss-contributions,reply-watch,watch-runner
+          repositories: reply-watch
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: dirtyvanity-PBC/oss-contributions
+          repository: dirtyvanity-PBC/reply-watch
           token: ${{ steps.app.outputs.token }}
       - name: Run
         env:
           UPSTREAM_TOKEN: ${{ github.token }}
           DATA_TOKEN: ${{ steps.app.outputs.token }}
-        run: bash ci/run.sh oss-sync
+        run: bash ci/run.sh issue-ranking
