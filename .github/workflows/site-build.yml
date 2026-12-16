@@ -27,7 +27,7 @@ jobs:
           app-id: "6078450"
           private-key: ${{ secrets.AGENTS_APP_PRIVATE_KEY }}
           owner: dirtyvanity-PBC
-          repositories: oss-contributions,reply-watch,forge,dirtyvanity-pbc.github.io
+          repositories: oss-contributions,${{ secrets.DATA_REPO }},forge,dirtyvanity-pbc.github.io
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dirtyvanity-PBC/oss-contributions
