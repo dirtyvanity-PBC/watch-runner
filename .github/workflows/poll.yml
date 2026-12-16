@@ -2,6 +2,8 @@
 # Copied from a private repo; change it there.
 name: poll
 on:
+  repository_dispatch:
+    types: [published]
   workflow_dispatch:
     inputs:
       ref:
