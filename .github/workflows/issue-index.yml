@@ -36,4 +36,4 @@ jobs:
         env:
           UPSTREAM_TOKEN: ${{ github.token }}
           DATA_TOKEN: ${{ steps.app.outputs.token }}
-        run: bash ci/run.sh harvest
+        run: bash ci/run.sh issue-index

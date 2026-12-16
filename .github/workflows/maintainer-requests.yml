@@ -1,25 +1,24 @@
 # Public runner, no code or data: the job checks out a private repo and runs there, and its output stays there.
 # Copied from a private repo; change it there.
-name: site build
-run-name: site build
+name: maintainer requests
+run-name: maintainer requests
 on:
+  workflow_run:
+    workflows: ["reply check"]
+    types: [completed]
   schedule:
-    - cron: "45 9 * * *"
+    - cron: "9 */2 * * *"
   workflow_dispatch:
-    inputs:
-      ref:
-        required: false
-        type: string
 permissions:
   contents: read
 concurrency:
-  group: metrics
+  group: maintainers
   cancel-in-progress: false
 jobs:
   run:
     if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
         id: app
@@ -27,16 +26,14 @@ jobs:
           app-id: "6078450"
           private-key: ${{ secrets.AGENTS_APP_PRIVATE_KEY }}
           owner: dirtyvanity-PBC
-          repositories: oss-contributions,reply-watch,forge,dirtyvanity-pbc.github.io
+          repositories: reply-watch,oss-contributions,watch-runner
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: dirtyvanity-PBC/oss-contributions
+          repository: dirtyvanity-PBC/reply-watch
           token: ${{ steps.app.outputs.token }}
-          fetch-depth: 0
       - name: Run
         env:
           UPSTREAM_TOKEN: ${{ github.token }}
           DATA_TOKEN: ${{ steps.app.outputs.token }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: bash ci/run.sh metrics
+          DISPATCH_TOKEN: ${{ steps.app.outputs.token }}
+        run: bash ci/run.sh maintainer-requests
