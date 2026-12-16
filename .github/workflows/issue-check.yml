@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: reads
+  group: issue-check
   cancel-in-progress: false
 jobs:
   run:

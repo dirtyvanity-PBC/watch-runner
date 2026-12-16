@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: oss-sync
+  group: sync
   cancel-in-progress: false
 jobs:
   run:

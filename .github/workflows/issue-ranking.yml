@@ -13,7 +13,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: shortlist
+  group: issue-ranking
   cancel-in-progress: false
 jobs:
   run:
