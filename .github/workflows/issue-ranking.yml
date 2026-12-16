@@ -1,5 +1,6 @@
 # Public runner, no code or data: the job checks out a private repo and runs there, and its output stays there.
 # Copied from a private repo; change it there.
+# does: Ranks the listed issues so the most promising are looked at first.
 name: issue ranking
 run-name: issue ranking
 on:
