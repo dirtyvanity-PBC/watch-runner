@@ -1,6 +1,7 @@
 # Public runner, no code or data: the job checks out a private repo and runs there, and its output stays there.
 # Copied from a private repo; change it there.
-name: tick
+name: scheduler
+run-name: scheduler
 on:
   schedule:
     - cron: "17 */2 * * *"
