@@ -28,10 +28,10 @@ jobs:
           app-id: "6078450"
           private-key: ${{ secrets.AGENTS_APP_PRIVATE_KEY }}
           owner: dirtyvanity-PBC
-          repositories: reply-watch,oss-contributions
+          repositories: ${{ secrets.DATA_REPO }},oss-contributions
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: dirtyvanity-PBC/reply-watch
+          repository: dirtyvanity-PBC/${{ secrets.DATA_REPO }}
           token: ${{ steps.app.outputs.token }}
       - name: Run
         env:
