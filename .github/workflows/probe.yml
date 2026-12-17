@@ -16,7 +16,8 @@ jobs:
       - name: Length seen with the environment
         env:
           VALUE: ${{ secrets.UPSTREAM_GH_TOKEN }}
-        run: printf 'length with environment: %s\n' "${#VALUE}"
+        run: |
+          echo "with environment ${#VALUE}"
   without-environment:
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -24,4 +25,5 @@ jobs:
       - name: Length seen without the environment
         env:
           VALUE: ${{ secrets.UPSTREAM_GH_TOKEN }}
-        run: printf 'length without environment: %s\n' "${#VALUE}"
+        run: |
+          echo "without environment ${#VALUE}"
