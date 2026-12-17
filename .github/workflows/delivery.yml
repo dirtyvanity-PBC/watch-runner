@@ -12,7 +12,7 @@ on:
         type: string
 permissions:
   contents: read
-  actions: read   # ci/publish.sh reads the environment's branch rule before it publishes
+  actions: write   # ci/publish.sh reads the environment's branch rule, and starts the change check after a delivery
 concurrency:
   group: delivery
   cancel-in-progress: false
