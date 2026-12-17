@@ -1,0 +1,27 @@
+# A one-time check on a side branch: does a job here get what only the default branch should get? It prints two
+# lengths and nothing else. Expected: the first job is refused before it starts; the second prints 0.
+name: access check
+run-name: access check
+on:
+  push:
+    branches: ["claude/probe-**"]
+permissions:
+  contents: read
+jobs:
+  with-environment:
+    environment: upstream
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Length seen with the environment
+        env:
+          VALUE: ${{ secrets.UPSTREAM_GH_TOKEN }}
+        run: printf 'length with environment: %s\n' "${#VALUE}"
+  without-environment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Length seen without the environment
+        env:
+          VALUE: ${{ secrets.UPSTREAM_GH_TOKEN }}
+        run: printf 'length without environment: %s\n' "${#VALUE}"
