@@ -33,7 +33,6 @@ jobs:
         with:
           repository: dirtyvanity-PBC/oss-contributions
           token: ${{ steps.app.outputs.token }}
-          fetch-depth: 0
       - name: Run
         env:
           UPSTREAM_TOKEN: ${{ github.token }}
